@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DTBlock CEAMSA API Collector - Esquema de configuración",
+  "type": "object",
+  "required": ["api_base_url", "api_num_steps", "scan_interval", "lookback_sec"],
+  "properties": {
+    "api_base_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL base de la API MAVAL PPA Online"
+    },
+    "api_num_steps": {
+      "type": "string",
+      "enum": ["UnMinuto", "CincoMinutos", "QuinceMinutos", "TreintaMinutos", "UnaHora"]
+    },
+    "tags_url": {
+      "type": "string",
+      "description": "URL del fichero Tags.json en Tag Configurator"
+    },
+    "storage_api_url": {
+      "type": "string",
+      "description": "URL base del DTBlock API de almacenamiento"
+    },
+    "scan_interval": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "lookback_sec": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

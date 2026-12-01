@@ -3,7 +3,14 @@
   "name": "PlatGDIA CEAMSA API Collector",
   "description": "Colector que obtiene datos históricos de la API REST MAVAL PPA Online (GetChartData) y los almacena en MariaDB. Alternativa al collector OPC UA directo. Compatible con Tag Configurator para selección de tags.",
   "category": "Fuente de datos",
-  "tags": ["api", "collector", "mariadb", "ceamsa", "ppaonline", "tiempo-real"],
+  "tags": [
+    "api",
+    "collector",
+    "mariadb",
+    "ceamsa",
+    "ppaonline",
+    "tiempo-real"
+  ],
   "inputs": [
     {
       "name": "tags_json",
@@ -29,7 +36,7 @@
       "description": "Interfaz web de configuración y monitorización del colector"
     }
   ],
-  "image": "sarcaceamsa/platgdia-ceamsa-api-collector:latest",
+  "image": "sarcaceamsa/platgdia-ceamsa-api-collector:1.0.0",
   "language": "python",
   "volumes": [
     {
@@ -41,7 +48,7 @@
     {
       "name": "API_BASE_URL",
       "description": "URL base de la API MAVAL PPA Online",
-      "default": "http://192.168.100.246/MAVAL.PPAONLINE.API",
+      "default": "http://ppaonline-api.local/MAVAL.PPAONLINE.API",
       "required": true
     },
     {
@@ -66,12 +73,24 @@
       "default": "300"
     },
     {
-      "name": "DB_HOST",     "description": "Host de MariaDB",        "default": "mariadb"          },
+      "name": "DB_HOST",
+      "description": "Host de MariaDB",
+      "default": "mariadb"
+    },
     {
-      "name": "DB_USER",     "description": "Usuario de MariaDB",     "default": "ceamsa_user"      },
+      "name": "DB_USER",
+      "description": "Usuario de MariaDB",
+      "default": "ceamsa_user"
+    },
     {
-      "name": "DB_PASSWORD", "description": "Contraseña de MariaDB",  "required": true              },
+      "name": "DB_PASSWORD",
+      "description": "Contraseña de MariaDB",
+      "required": true
+    },
     {
-      "name": "DB_NAME",     "description": "Nombre de la base de datos", "default": "platgdia_ceamsa" }
+      "name": "DB_NAME",
+      "description": "Nombre de la base de datos",
+      "default": "platgdia_ceamsa"
+    }
   ]
 }

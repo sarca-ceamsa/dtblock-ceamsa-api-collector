@@ -1,0 +1,104 @@
+openapi: 3.0.3
+info:
+  title: dtblock-ceamsa-api-collector REST API
+  version: 1.0.0
+  description: >
+    Interfaz web y API REST del colector de datos históricos desde la API MAVAL
+    PPA Online hacia el almacenamiento centralizado de PLATGDIA.
+
+servers:
+  - url: http://localhost:7700
+    description: Servicio API Collector
+
+paths:
+  /api/status:
+    get:
+      summary: Estado actual del colector y configuración activa
+      responses:
+        "200":
+          description: Estado de ejecución, último escaneo, errores y configuración.
+
+  /api/config:
+    post:
+      summary: Actualizar parámetros de configuración del colector
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                api_base_url:
+                  type: string
+                api_num_steps:
+                  type: string
+                tags_url:
+                  type: string
+                storage_api_url:
+                  type: string
+                scan_interval:
+                  type: integer
+                lookback_sec:
+                  type: integer
+      responses:
+        "200":
+          description: Configuración guardada correctamente.
+
+  /api/run-now:
+    post:
+      summary: Lanzar un ciclo de recolección inmediato
+      responses:
+        "200":
+          description: Ciclo lanzado en segundo plano.
+
+  /api/get-history:
+    post:
+      summary: Consultar histórico directo de la API MAVAL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tags]
+              properties:
+                tags:
+                  type: array
+                  items:
+                    type: string
+                since:
+                  type: string
+                  format: date-time
+                until:
+                  type: string
+                  format: date-time
+      responses:
+        "200":
+          description: Lista de registros históricos.
+
+  /api/import:
+    post:
+      summary: Importación histórica hacia MariaDB en un rango de fechas
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                since:
+                  type: string
+                  format: date-time
+                until:
+                  type: string
+                  format: date-time
+      responses:
+        "200":
+          description: Importación iniciada en segundo plano.
+
+  /api/toggle:
+    post:
+      summary: Pausar o reanudar el bucle automático de recolección
+      responses:
+        "200":
+          description: Nuevo estado de ejecución.
