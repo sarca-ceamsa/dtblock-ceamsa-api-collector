@@ -1,6 +1,6 @@
 #!/bin/bash
 # Smoke test: verifica que el contenedor arranca y responde en el puerto 7700
-IMAGE="sarcaceamsa/platgdia-ceamsa-api-collector:latest"
+IMAGE="sarcaceamsa/platgdia-ceamsa-api-collector:1.0.0"
 CONTAINER="ceamsa-api-collector-smoke"
 
 docker run -d --name $CONTAINER \
