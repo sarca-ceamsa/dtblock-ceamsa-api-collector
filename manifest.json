@@ -1,0 +1,77 @@
+{
+  "blockId": "platgdia-ceamsa/api-collector:1.0.0",
+  "name": "PlatGDIA CEAMSA API Collector",
+  "description": "Colector que obtiene datos históricos de la API REST MAVAL PPA Online (GetChartData) y los almacena en MariaDB. Alternativa al collector OPC UA directo. Compatible con Tag Configurator para selección de tags.",
+  "category": "Fuente de datos",
+  "tags": ["api", "collector", "mariadb", "ceamsa", "ppaonline", "tiempo-real"],
+  "inputs": [
+    {
+      "name": "tags_json",
+      "type": "http",
+      "description": "Tags.json servido por el Tag Configurator (TAGS_URL)"
+    },
+    {
+      "name": "db_connection",
+      "type": "mysql",
+      "description": "Conexión a MariaDB (platgdia-ceamsa/mariadb)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "opcua_data",
+      "type": "mysql-table",
+      "description": "Tabla opcua_data en MariaDB con los valores obtenidos de la API"
+    }
+  ],
+  "ports": [
+    {
+      "container": 7700,
+      "description": "Interfaz web de configuración y monitorización del colector"
+    }
+  ],
+  "image": "sarcaceamsa/platgdia-ceamsa-api-collector:latest",
+  "language": "python",
+  "volumes": [
+    {
+      "container": "/app/data",
+      "description": "Caché de tags para funcionamiento offline"
+    }
+  ],
+  "env": [
+    {
+      "name": "API_BASE_URL",
+      "description": "URL base de la API MAVAL PPA Online",
+      "default": "http://192.168.100.246/MAVAL.PPAONLINE.API",
+      "required": true
+    },
+    {
+      "name": "API_NUM_STEPS",
+      "description": "Resolución temporal: UnMinuto | CincoMinutos | QuinceMinutos | TreintaMinutos | UnaHora",
+      "default": "UnMinuto"
+    },
+    {
+      "name": "TAGS_URL",
+      "description": "URL del Tags.json del Tag Configurator",
+      "default": "http://tag_configurator:9000/Tags.json",
+      "required": true
+    },
+    {
+      "name": "SCAN_INTERVAL",
+      "description": "Segundos entre ciclos de consulta a la API",
+      "default": "60"
+    },
+    {
+      "name": "LOOKBACK_SEC",
+      "description": "Segundos hacia atrás a consultar en el primer arranque",
+      "default": "300"
+    },
+    {
+      "name": "DB_HOST",     "description": "Host de MariaDB",        "default": "mariadb"          },
+    {
+      "name": "DB_USER",     "description": "Usuario de MariaDB",     "default": "ceamsa_user"      },
+    {
+      "name": "DB_PASSWORD", "description": "Contraseña de MariaDB",  "required": true              },
+    {
+      "name": "DB_NAME",     "description": "Nombre de la base de datos", "default": "platgdia_ceamsa" }
+  ]
+}
