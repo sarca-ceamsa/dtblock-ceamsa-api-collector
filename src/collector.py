@@ -19,7 +19,7 @@ TZ = ZoneInfo("Europe/Madrid")
 
 # ── Configuración (vars de entorno + overrides desde la web) ──────────────────
 config = {
-    "api_base_url":    os.getenv("API_BASE_URL",    "http://192.168.100.246/MAVAL.PPAONLINE.API").rstrip("/"),
+    "api_base_url":    os.getenv("API_BASE_URL",    "http://ppaonline-api.local/MAVAL.PPAONLINE.API").rstrip("/"),
     "api_num_steps":   os.getenv("API_NUM_STEPS",   "UnMinuto"),
     "tags_url":        os.getenv("TAGS_URL",         ""),
     "storage_api_url": os.getenv("STORAGE_API_URL",  "http://localhost:8090"),

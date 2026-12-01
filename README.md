@@ -37,7 +37,7 @@ docker run -p 7700:7700 -v collector_data:/app/data --env-file .env platgdia-cea
 
 | Variable | Requerida | Descripción | Valor por defecto |
 |---|---|---|---|
-| `API_BASE_URL` | Sí | URL base de la API MAVAL PPA Online | `http://192.168.100.246/MAVAL.PPAONLINE.API` |
+| `API_BASE_URL` | Sí | URL base de la API MAVAL PPA Online | `http://ppaonline-api.local/MAVAL.PPAONLINE.API` |
 | `TAGS_URL` | Sí | URL del `Tags.json` servido por Tag Configurator | `http://tag_configurator:9000/Tags.json` |
 | `API_NUM_STEPS` | No | Resolución temporal (`UnMinuto`, `CincoMinutos`, `UnaHora`...) | `UnMinuto` |
 | `SCAN_INTERVAL` | No | Segundos entre ciclos de consulta | `60` |

@@ -1,0 +1,8 @@
+{
+  "api_base_url": "http://ppaonline-api.local/MAVAL.PPAONLINE.API",
+  "api_num_steps": "UnMinuto",
+  "tags_url": "http://tag_configurator:9000/Tags.json",
+  "storage_api_url": "http://api:8000",
+  "scan_interval": 60,
+  "lookback_sec": 300
+}
